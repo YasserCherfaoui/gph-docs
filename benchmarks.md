@@ -7,7 +7,7 @@ Measured on **macOS (Apple Silicon / arm64)**. Update this file after each relea
 | Edition | Stack & Build Profile | Release Binary Size | Exact Bytes | Idle RSS (RAM) | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0` + `ThemeConfig`), `lto = true`, `strip = true` | **`5.3 MB`** | `5,510,480` | **`8.4 MB`** *(pre-syntect)* | Adds `gph theme {show,init,set-preset}` (`.gph/theme.toml` / `theme.json`). |
-| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`10.3 MB`** | `10,838,448` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; full centered Theme Settings modal (parity with `gph-gui`: presets, mode, 3×3 live hex editors + swatches, font/line-height steppers, `.gph/theme.toml`). |
+| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`10.4 MB`** | `10,871,872` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; custom named theme presets (`.gph/themes/`), border radius, font picker, sibling-backdrop Settings modal fix. |
 | **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/language-data`) + `highlight.js` + `mermaid` + `notify` + `gph-core` | **`6.4 MB` `dist/`** *(native binary pending rebuild)* | — | **`101.1 MB`** *(prev. main process)* | Full `mermaid.js` SVG rendering + `highlight.js` preview + CodeMirror 6 editor code highlighting. |
 
 ## Takeaways
