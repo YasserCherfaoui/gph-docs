@@ -6,9 +6,9 @@ Measured on **macOS (Apple Silicon / arm64)**. Update this file after each relea
 
 | Edition | Stack & Build Profile | Artifact Size | Exact Bytes | Idle RSS (RAM) | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `gph-core` (bundled SQLite/FTS5), `lto = true`, `strip = true` | **`3.3 MB`** | `3,476,112` | **`8.4 MB`** (`8,576 KB`) | Terminal session (80×24 PTY, 1 note vault) |
+| **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5), `lto = true`, `strip = true` | **`3.3 MB`** | `3,476,096` | **`8.4 MB`** (`8,576 KB`) | Terminal session (80×24 PTY, 1 note vault) |
 | **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 + `notify` + `gph-core` | **`784 KB`** `dist/` | *(frontend only)* | *Not yet measured* | JS bundle `789.47 kB` (`262.83 kB` gzip), CSS `5.54 kB`. Native release `.app`/binary + WKWebView RSS scheduled for Milestone 4 (`npm run tauri build`). |
-| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `rfd` + `notify` + `pulldown-cmark` + `gph-core`, `lto = "thin"`, `strip = true` | **`9.3 MB`** | `9,721,200` | **`67.5 MB`** (`69,072 KB`) | Zero WebView; includes Metal runtime shaders, CoreText shaping, native folder dialog, live watcher, and split preview. |
+| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-core`, `lto = "thin"`, `strip = true` | **`9.3 MB`** | `9,720,464` | **`67.5 MB`** (`69,072 KB`) | Zero WebView; uses native async `prompt_for_paths` (removed `rfd`). |
 
 ## Build Size History (`gph-gpui`)
 
