@@ -20,6 +20,7 @@ Specifications, Architecture Decision Records (ADRs), phased task breakdowns, an
 ## Directory Structure
 
 - [`specs/overview.md`](specs/overview.md) — High-level product vision, vault compatibility contract, architecture diagram, and 3-phase roadmap.
+- [`benchmarks.md`](benchmarks.md) — Tracked build sizes and idle RAM (RSS) measurements across `gph`, `gph-gui`, and `gph-gpui`.
 - [`adrs/`](adrs/) — Architecture Decision Records (`001`–`004`).
 - [`manuals/`](manuals/) — End-user manuals for each edition of Graphene.
 - [`tasks/`](tasks/) — Feature-by-feature `requirements.md`, `design.md`, and `tasks.md`:

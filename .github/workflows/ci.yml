@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify required documentation structure
+        run: |
+          test -f README.md
+          test -f specs/overview.md
+          test -f benchmarks.md
+          test -d adrs
+          test -d manuals
+          test -d tasks
+          echo "All required doc paths exist."
+          ls -la adrs manuals
