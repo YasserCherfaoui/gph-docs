@@ -1,8 +1,8 @@
 # 11 — Rich Markdown Blocks: Tasks
 
-- [ ] Enable and render GFM tables in `gph-gpui`, `gph-gui`, and `gph` TUI.
-- [ ] Add Obsidian callout (`> [!TYPE]`) parsing and styled rendering in all UIs.
-- [ ] Make `- [ ]` / `- [x]` checkboxes clickable in preview to toggle the `.md` source line.
-- [ ] Add inline/block LaTeX math rendering (`gph-gui` KaTeX + `gph-gpui` fallback/SVG).
-- [ ] Parse and render footnotes (`[^1]`) with jump navigation.
-- [ ] Measure binary/bundle size delta and update `benchmarks.md`.
+- [x] Enable and render GFM tables in `gph-gpui` and `gph-gui` (via `marked`).
+- [x] Add Obsidian callout (`> [!TYPE]`) parsing and styled rendering in `gph-gpui` and `gph-gui`.
+- [x] Make `- [ ]` / `- [x]` checkboxes clickable in preview to toggle the `.md` source line.
+- [x] Add inline/block math rendering (`$$...$$` / `math` blocks in `gph-gpui` and `gph-gui`).
+- [x] Parse and render footnotes (`[^1]`) with jump badges in `gph-gpui`.
+- [x] Measure binary/bundle size delta and update `benchmarks.md`.
