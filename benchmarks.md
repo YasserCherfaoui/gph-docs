@@ -10,11 +10,34 @@ Measured on **macOS (Apple Silicon / arm64)**. Update this file after each relea
 | **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-mermaid` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`13.3 MB`** | `13,965,280` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; real vector SVG Mermaid rendering (`usvg`/`resvg`) for 11 diagram types + pan/drag/wheel-zoom/source viewer, mouse selection, scrolling. |
 | **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/language-data`) + `highlight.js` + `mermaid` + `notify` + `gph-core` | **`6.4 MB` `dist/`** *(native binary pending rebuild)* | — | **`101.1 MB`** *(prev. main process)* | Full `mermaid.js` SVG rendering + `highlight.js` preview + CodeMirror 6 editor code highlighting. |
 
+## Comparison vs. Obsidian (1.6.7, Electron)
+
+Measured on the same **macOS (Apple Silicon / arm64)** machine (`/Applications/Obsidian.app`).
+
+| App | Runtime | Disk Size | Ratio vs Obsidian | Memory (Active + Compressed) | Ratio vs Obsidian | Processes |
+| --- | --- | --- | --- | --- | --- | --- |
+| **`gph` (CLI + TUI)** | Pure Rust (`ratatui` + `gph-core`) | **`5.3 MB`** | **~81× smaller** | **`8.4 MB`** *(idle RSS, pre-syntect)* | **~54× less RAM** | 1 |
+| **`gph-gpui` (GPUI)** | Pure Rust (`gpui` + `usvg`/`resvg`, zero WebView) | **`13.3 MB`** | **~32× smaller** | **`67.4 MB`** *(idle RSS, pre-syntect)* | **~6.7× less RAM** | 1 |
+| **`gph-gui` (Tauri v2)** | Rust + OS `WKWebView` (React + CM6 + `mermaid.js`) | **`6.4 MB` `dist/`** *(prev. binary `13.3 MB`)* | **~32× smaller** | **`101.1 MB`** *(main process only)* | **~4.5× less** *(excl. WebView helper)* | 2+ |
+| **Obsidian `1.6.7`** | Electron (Chromium + Node.js) | **`427 MB`** (`436,904 KB`) | Baseline (1×) | **`452 MB`** *(MEM across 4 procs)* | Baseline (1×) | 4 |
+
+### Obsidian `1.6.7` Process Breakdown (`top -l 1 -stats pid,mem,cmprs,command`)
+
+| Process | Physical Footprint (`MEM`) | Compressed (`CMPRS`) | Uncompressed RSS (`ps`) |
+| --- | --- | --- | --- |
+| `Obsidian` (main) | `108 MB` | `94 MB` | `33.8 MB` (`34,576 KB`) |
+| `Obsidian Helper (Renderer)` | `211 MB` | `204 MB` | `16.1 MB` (`16,512 KB`) |
+| `Obsidian Helper (GPU)` | `120 MB` | `49 MB` | `17.0 MB` (`17,392 KB`) |
+| `Obsidian Helper (Network)` | `13 MB` | `10 MB` | `12.3 MB` (`12,624 KB`) |
+| **Total** | **`452 MB`** | **`357 MB`** | **`79.2 MB`** (`81,104 KB`) |
+
+> Note: macOS aggressively compresses idle background Electron processes; `MEM` (physical footprint) reflects the real memory cost better than raw `ps` RSS alone.
+
 ## Takeaways
 
-- **`gph` (CLI + TUI)** is the smallest and lightest: **3.3 MB** binary, **8.4 MB** RAM.
-- **`gph-gpui`** is **~30% smaller on disk** (`9.3 MB` vs `13.3 MB`) and uses **~33% less main-process RAM** (`67.4 MB` vs `101.1 MB`, even before counting Tauri's separate `WKWebView` helper process), with zero WebView dependency.
-- **`gph-gui`** provides the most mature bidirectional Arabic/RTL and emoji IME editing via CodeMirror 6 + OS WebView.
+- **`gph` (CLI + TUI)** is the smallest and lightest: **`5.3 MB`** binary (**~81× smaller** than Obsidian), **`8.4 MB`** idle RAM (**~54× less** than Obsidian's `452 MB` footprint).
+- **`gph-gpui`** is **~32× smaller on disk** than Obsidian (`13.3 MB` vs `427 MB`), uses **~6.7× less memory** (`67.4 MB` vs `452 MB`), and runs as a **single native process** with zero WebView/Chromium dependency and built-in vector SVG Mermaid rendering.
+- **`gph-gui`** provides the most mature bidirectional Arabic/RTL and emoji IME editing via CodeMirror 6 + OS WebView while avoiding Electron's bundled Chromium runtime.
 
 ## Build Size History (`gph-gpui`)
 
@@ -51,4 +74,8 @@ ls -lh gph/target/release/gph \
 
 # Idle RSS (sample 2 seconds after launch)
 ps -o rss= -p <PID>
+
+# Obsidian disk size & full memory footprint (includes compressed pages)
+du -sh /Applications/Obsidian.app
+top -l 1 -pid <MAIN> -pid <GPU> -pid <NET> -pid <RENDERER> -stats pid,mem,cmprs,command
 ```
