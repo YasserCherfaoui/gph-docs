@@ -7,7 +7,7 @@ Measured on **macOS (Apple Silicon / arm64)**. Update this file after each relea
 | Edition | Stack & Build Profile | Release Binary Size | Exact Bytes | Idle RSS (RAM) | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0`), `lto = true`, `strip = true` | **`5.1 MB`** | `5,328,496` | **`8.4 MB`** *(pre-syntect)* | Terminal viewer now highlights 50+ languages via `syntect` and frames `mermaid` blocks. |
-| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-core` (`syntect`), `lto = "thin"`, `strip = true` | **`10.1 MB`** | `10,604,752` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; adds `Cmd+Left/Right/Up/Down/Backspace`, exact char-level selection, click-to-column, `syntect` code blocks, and pure-Rust Mermaid flowchart renderer. |
+| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-core` (`syntect`), `lto = "thin"`, `strip = true` | **`10.1 MB`** | `10,637,840` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; unified Obsidian-style ribbon/palette, collapsible panels, word/char status bar, `Cmd+Left/Right/Up/Down/Backspace`, exact selection, `syntect`, pure-Rust Mermaid. |
 | **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/language-data`) + `highlight.js` + `mermaid` + `notify` + `gph-core` | **`6.4 MB` `dist/`** *(native binary pending rebuild)* | — | **`101.1 MB`** *(prev. main process)* | Full `mermaid.js` SVG rendering + `highlight.js` preview + CodeMirror 6 editor code highlighting. |
 
 ## Takeaways
