@@ -39,10 +39,12 @@ ignored_dirs = [".git", ".gph", ".obsidian", "node_modules"]
 | --- | --- |
 | `gph` | Launch the interactive TUI (no subcommand) |
 | `gph init [PATH]` | Initialize a vault at `PATH` (default: `.`) without touching existing `.md` files |
-| `gph new <TITLE>` | Create `<TITLE>.md` (Unicode/Arabic/emoji safe) and print its relative path |
+| `gph new <TITLE> [--folder DIR]` | Create `<TITLE>.md` (or `DIR/<TITLE>.md`, Unicode/Arabic/emoji safe) |
+| `gph mv <OLD> <NEW>` | Safely rename or move a note within the vault |
+| `gph rm <NOTE>` | Delete a note from the vault and sync the index |
 | `gph daily` | Create or open today's daily note (`daily/YYYY-MM-DD.md`) |
 | `gph search <QUERY> [--limit N]` | Ranked full-text search via SQLite FTS5 (default limit `20`) |
-| `gph links <NOTE>` | Show outgoing `[[wiki-links]]` (resolved or unresolved) and incoming backlinks |
+| `gph links <NOTE>` | Show outgoing `[[wiki-links]]` and incoming backlinks with context snippets |
 | `gph tags` | List every `#tag` (frontmatter + inline, nested + Unicode) with note counts |
 | `gph export --json` | Emit full vault index metadata (`notes`, `tags`, `links`) as JSON to stdout |
 | `gph completions <SHELL>` | Generate completions for `bash`, `zsh`, `fish`, `powershell`, or `elvish` |

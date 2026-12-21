@@ -64,6 +64,14 @@ npm run tauri build
 - **Backlinks:** Every note that links to the active note (click to jump).
 - **Outgoing:** Every `[[wiki-link]]` inside the active note (muted if unresolved; click to open or create).
 
+- **Sort & Quick Switcher:** Toggle **A–Z** vs **Recent**, expand/collapse **Recent (5)**, or press **`Cmd/Ctrl+O`** / **`Cmd/Ctrl+P`** for fuzzy jump-to-note.
+- **Per-Folder Creation, Rename & Delete:** Click `+` next to any folder to create a note inside it; use the top bar buttons to rename/move or delete the active note.
+- **Live External Sync:** Watches `.md` files via `notify` so edits from Obsidian, VS Code, or `gph` CLI refresh automatically.
+- **Theme & Font Zoom:** Toggle **Dark / Light** theme in the sidebar header; zoom editor text with `Cmd/Ctrl+=`, `Cmd/Ctrl+-`, and `Cmd/Ctrl+0`.
+- **Frontmatter Bar:** Compact read-only bar above the editor showing YAML `title` and `tags` when present.
+- **Formatting Shortcuts & Autocomplete:** `[[` triggers live wiki-link autocomplete; `Cmd/Ctrl+B` (**bold**), `Cmd/Ctrl+I` (*italic*), `Cmd/Ctrl+E` (`` `code` ``).
+- **Backlink Context Snippets:** Displays the exact line containing each backlink beneath the source filename.
+
 ## 5. Compatibility Notes
 
 - Existing Obsidian vaults work out of the box (`.obsidian/` is ignored by default).

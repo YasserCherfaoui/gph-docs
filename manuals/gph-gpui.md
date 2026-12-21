@@ -73,6 +73,10 @@ If no path is passed and no enclosing `.gph/` directory is found, `gph-gpui` ini
 | `Shift+Arrow` | Extend selection range |
 | `Alt/Option+Left/Right` | Move cursor by word |
 | `Alt/Option+Backspace` | Delete previous word |
+| `Cmd/Ctrl+O` / `Cmd/Ctrl+P` | Open Quick Switcher (fuzzy jump by title/path) |
+| `Cmd/Ctrl+B` / `I` / `E` | Wrap selection in **bold**, *italic*, or `` `code` `` |
+| `Cmd/Ctrl+/` | Toggle Markdown checkbox (`- [ ]` ↔ `- [x]`) |
+| `Cmd/Ctrl+=` / `-` / `0` | Increase, decrease, or reset font size |
 | `Cmd/Ctrl+Q` | Save any unsaved changes and quit |
 | `↑` / `↓` / `←` / `→` | Move cursor |
 | `Home` / `End` | Jump to start/end of line |
