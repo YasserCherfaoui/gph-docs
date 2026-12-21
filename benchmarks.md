@@ -7,7 +7,7 @@ Measured on **macOS (Apple Silicon / arm64)**. Update this file after each relea
 | Edition | Stack & Build Profile | Release Binary Size | Exact Bytes | Idle RSS (RAM) | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0` + `ThemeConfig`), `lto = true`, `strip = true` | **`5.3 MB`** | `5,510,480` | **`8.4 MB`** *(pre-syntect)* | Adds `gph theme {show,init,set-preset}` (`.gph/theme.toml` / `theme.json`). |
-| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-mermaid` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`13.3 MB`** | `13,948,640` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; real vector SVG Mermaid rendering (`usvg`/`resvg`) for 11 diagram types via `gph-mermaid` + fullscreen zoom/scroll/copy-SVG viewer, custom theme presets. |
+| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-mermaid` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`13.3 MB`** | `13,948,688` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; real vector SVG Mermaid rendering (`usvg`/`resvg`) for 11 diagram types + fullscreen viewer, drag/double/triple-click selection, `min_h_0()` wheel scrolling. |
 | **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/language-data`) + `highlight.js` + `mermaid` + `notify` + `gph-core` | **`6.4 MB` `dist/`** *(native binary pending rebuild)* | — | **`101.1 MB`** *(prev. main process)* | Full `mermaid.js` SVG rendering + `highlight.js` preview + CodeMirror 6 editor code highlighting. |
 
 ## Takeaways
@@ -30,6 +30,7 @@ Measured on **macOS (Apple Silicon / arm64)**. Update this file after each relea
 | 2026-12-21 | `gph-mermaid` integration (Flowchart, Sequence, State, Pie) | `10.4 MB` (`10,955,760` B) | `+83.9 KB` vs `10,871,872` B |
 | 2026-12-21 | Native GPUI SVG Mermaid rendering (11 diagram types) | `13.3 MB` (`13,899,024` B) | `+2.8 MB` (`usvg`/`resvg` SVG rasterizer) |
 | 2026-12-21 | Fullscreen Mermaid zoom/pan/copy-SVG viewer modal | `13.3 MB` (`13,948,640` B) | `+49.6 KB` |
+| 2026-12-21 | Mouse drag/double/triple-click selection + scroll `min_h_0()` fixes | `13.3 MB` (`13,948,688` B) | `+48 B` |
 
 ## Build Size History (`gph`)
 
