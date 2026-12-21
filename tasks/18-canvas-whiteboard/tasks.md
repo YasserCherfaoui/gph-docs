@@ -1,7 +1,7 @@
 # 18 — Canvas Infinite Whiteboard: Tasks
 
-- [ ] Implement JSON Canvas v1.0 parser/serializer in `gph-core::canvas`.
-- [ ] Discover `.canvas` files in `Vault::scan()` and sidebar file tree.
+- [x] Implement JSON Canvas v1.0 parser/serializer in `gph-core::canvas` (with lossless `extra` fields).
+- [x] Discover `.canvas` files in `Vault::scan_canvases()` and sidebar file tree (`gph-gpui`).
 - [ ] Build infinite pan/zoom Canvas editor in `gph-gui`.
-- [ ] Build native pan/zoom Canvas viewer/editor in `gph-gpui`.
+- [x] Build native pan/zoom Canvas SVG viewer in `gph-gpui` (with JSON Source toggle).
 - [ ] Verify round-trip compatibility opening a Graphene `.canvas` file in Obsidian.
