@@ -44,16 +44,18 @@ If no path is passed and no enclosing `.gph/` directory is found, `gph-gpui` ini
 
 ## 4. Interface Overview
 
-- **Left Sidebar:**
+- **Left Sidebar (scrollable):**
+  - **Open** — Native OS folder picker (`rfd`) to open or initialize any vault (remembers your last vault).
   - **Daily** — Open or create today's daily note (`daily/YYYY-MM-DD.md`).
   - **+ New** — Show the inline new-note title prompt (`Enter` to create).
-  - **Search (`Cmd/Ctrl+K`)** — Click or press `Cmd/Ctrl+K`, then type to search via `gph-core` SQLite FTS5. Press `Enter` to open the top hit, or `Esc` to return to the editor.
-  - **Notes / Results List** — Click any note to open it.
-  - **Tags** — Displays the vault's top tags and note counts.
-- **Center Pane:**
-  - Top bar shows the active note path (`●` when modified), **Preview / Edit** toggle, and **Save** button.
-  - Built-in UTF-8 line-oriented editor (`EditorBuffer`) with char-index cursor tracking (safe for Arabic/RTL and emoji codepoints).
-- **Right Panel:**
+  - **Search (`Cmd/Ctrl+K`)** — Click or press `Cmd/Ctrl+K`, type to search via `gph-core` SQLite FTS5, navigate with `↑`/`↓`, and press `Enter` to open.
+  - **Collapsible Folder Tree** — Notes grouped by folder; click any folder header to expand/collapse.
+  - **Clickable Tags** — Click any `#tag` pill to filter notes via search.
+- **Center Pane (scrollable):**
+  - Top bar shows the active note path (`●` when modified), **Edit / Split / Preview** view-mode switcher, and **Save** button.
+  - Monospace editor with line numbers, active-line highlight, syntax tinting (headings, quotes, code fences, `[[wiki-links]]`), click-to-jump line focus, undo/redo, selection, clipboard, and auto-flush on note switch.
+  - Live `pulldown-cmark` preview rendering H1–H6, lists, blockquotes, fenced code blocks, horizontal rules, and **clickable `[[wiki-links]]`**.
+- **Right Panel (scrollable):**
   - **Backlinks** — Click any incoming note to navigate directly.
   - **Outgoing** — Click any `[[wiki-link]]` to open the target note (or create it if unresolved).
 - **Status Bar:** Shows the latest action, save status, or error message.
@@ -63,14 +65,20 @@ If no path is passed and no enclosing `.gph/` directory is found, `gph-gpui` ini
 | Shortcut | Action |
 | --- | --- |
 | `Cmd/Ctrl+S` | Save active note to `.md` and re-index `.gph/index.db` |
-| `Cmd/Ctrl+K` | Focus instant search bar |
+| `Cmd/Ctrl+K` | Focus instant search bar (`↑`/`↓` + `Enter` to open) |
 | `Cmd/Ctrl+D` | Open or create today's daily note |
 | `Cmd/Ctrl+N` | Open new-note title prompt |
+| `Cmd/Ctrl+Z` / `Cmd/Ctrl+Shift+Z` | Undo / Redo |
+| `Cmd/Ctrl+A` / `C` / `X` / `V` | Select All, Copy, Cut, Paste |
+| `Shift+Arrow` | Extend selection range |
+| `Alt/Option+Left/Right` | Move cursor by word |
+| `Alt/Option+Backspace` | Delete previous word |
+| `Cmd/Ctrl+Q` | Save any unsaved changes and quit |
 | `↑` / `↓` / `←` / `→` | Move cursor |
 | `Home` / `End` | Jump to start/end of line |
 | `Enter` / `Backspace` / `Delete` | Insert newline or delete characters/merge lines |
 | `Tab` | Insert 2 spaces |
-| `Esc` | Cancel Search / New Note input and return to editor |
+| `Esc` | Cancel Search / New Note input or clear selection |
 
 ## 6. Troubleshooting
 
