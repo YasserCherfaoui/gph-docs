@@ -6,8 +6,8 @@ Measured on **macOS (Apple Silicon / arm64)**. Update this file after each relea
 
 | Edition | Stack & Build Profile | Release Binary Size | Exact Bytes | Idle RSS (RAM) | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0` + `ThemeConfig`), `lto = true`, `strip = true` | **`5.3 MB`** | `5,543,552` | **`8.4 MB`** *(pre-syntect)* | Adds `gph mv --dry-run` (link refactoring), `gph mentions <note>`, `#^block-id` anchors. |
-| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-mermaid` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`13.4 MB`** | `14,064,992` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; custom `EditorLineElement` (`shape_text` + `WrappedLine` hit-testing), SVG Mermaid viewer, tables/callouts/clickable tasks/math/footnotes. |
+| **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0` + `ThemeConfig`), `lto = true`, `strip = true` | **`5.3 MB`** | `5,560,064` | **`8.4 MB`** *(pre-syntect)* | Adds `gph mv --dry-run`, `gph mentions`, `gph tag rename [--dry-run]`, `#^block-id`, `.gph/bookmarks.toml`. |
+| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-mermaid` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`13.4 MB`** | `14,098,320` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; `EditorLineElement`, SVG Mermaid viewer, Outline, Bookmarks, nested tags, tables/callouts/clickable tasks/math/footnotes (0 warnings). |
 | **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/language-data`) + `highlight.js` + `mermaid` + `notify` + `gph-core` | **`6.4 MB` `dist/`** *(native binary pending rebuild)* | — | **`101.1 MB`** *(prev. main process)* | Full `mermaid.js` SVG rendering + `highlight.js` preview + CodeMirror 6 editor code highlighting. |
 
 ## Comparison vs. Obsidian (1.6.7, Electron)
@@ -58,6 +58,7 @@ Measured on the same **macOS (Apple Silicon / arm64)** machine (`/Applications/O
 | 2026-12-21 | Feature 10 (link refactoring on rename & Unlinked Mentions panel) | `13.4 MB` (`14,015,152` B) | `+49.9 KB` |
 | 2026-12-21 | Feature 11 (tables, callouts, clickable tasks, math, footnotes) | `13.4 MB` (`14,048,208` B) | `+33.1 KB` |
 | 2026-12-22 | Feature 17 (`EditorLineElement` shaped `WrappedLine` hit-testing & painting) | `13.4 MB` (`14,064,992` B) | `+16.8 KB` |
+| 2026-12-22 | Feature 12 (Outline, Bookmarks, nested tags) + 0-warning cleanup | `13.4 MB` (`14,098,320` B) | `+33.3 KB` |
 
 ## Build Size History (`gph`)
 
@@ -67,6 +68,7 @@ Measured on the same **macOS (Apple Silicon / arm64)** machine (`/Applications/O
 | 2026-12-21 | Milestone 1 (`new --folder`, `mv`, `rm`, backlink snippets) | `3.3 MB` (`3,476,112` B) | `+32.3 KB` |
 | 2026-12-21 | `9a89c7e` (TUI cursor alignment with `unicode-width`, consistent gutter) | `3.3 MB` (`3,476,096` B) | `-16 B` |
 | 2026-12-21 | Feature 10 (`mv --dry-run` link refactoring, `mentions`, `#^block-id`) | `5.3 MB` (`5,543,552` B) | `+33.1 KB` |
+| 2026-12-22 | Feature 12 (outline, bookmarks, nested tags, `gph tag rename`) | `5.3 MB` (`5,560,064` B) | `+16.5 KB` |
 
 ## How to Reproduce
 
