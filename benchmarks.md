@@ -7,7 +7,7 @@ Measured on **macOS (Apple Silicon / arm64)**. Update this file after each relea
 | Edition | Stack & Build Profile | Release Binary Size | Exact Bytes | Idle RSS (RAM) | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0` + `ThemeConfig`), `lto = true`, `strip = true` | **`5.3 MB`** | `5,510,480` | **`8.4 MB`** *(pre-syntect)* | Adds `gph theme {show,init,set-preset}` (`.gph/theme.toml` / `theme.json`). |
-| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`10.4 MB`** | `10,871,872` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; custom named theme presets (`.gph/themes/`), border radius, font picker, sibling-backdrop Settings modal fix. |
+| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-mermaid` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`10.4 MB`** | `10,955,760` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; standalone pure-Rust `gph-mermaid` (Flowchart layered layout, Sequence, State, Pie), custom named theme presets (`.gph/themes/`), border radius, font picker, sibling-backdrop Settings modal fix. |
 | **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/language-data`) + `highlight.js` + `mermaid` + `notify` + `gph-core` | **`6.4 MB` `dist/`** *(native binary pending rebuild)* | — | **`101.1 MB`** *(prev. main process)* | Full `mermaid.js` SVG rendering + `highlight.js` preview + CodeMirror 6 editor code highlighting. |
 
 ## Takeaways
@@ -27,6 +27,7 @@ Measured on **macOS (Apple Silicon / arm64)**. Update this file after each relea
 | 2026-12-21 | `b9ad510` (removed `rfd`, native async `prompt_for_paths`) | `9.3 MB` (`9,720,464` B) | `-0.7 KB` |
 | 2026-12-21 | Milestone 2 (autocomplete, inline spans, smart lists, RTL, auto-save) | `9.3 MB` (`9,753,552` B) | `+32.3 KB` |
 | 2026-12-21 | Milestones 3 & 4 (Quick Switcher, sort, frontmatter bar, theme, font zoom) | `9.3 MB` (`9,786,640` B) | `+32.3 KB` |
+| 2026-12-21 | `gph-mermaid` integration (Flowchart, Sequence, State, Pie) | `10.4 MB` (`10,955,760` B) | `+83.9 KB` vs `10,871,872` B |
 
 ## Build Size History (`gph`)
 
