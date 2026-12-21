@@ -2,13 +2,13 @@
 
 Measured on **macOS (Apple Silicon / arm64)**. Update this file after each release build or major dependency change.
 
-## Latest Measurements (2026-12-21 — Final M1–M4)
+## Latest Measurements (2026-12-21 — Syntax Highlighting, Mermaid & GPUI Selection)
 
 | Edition | Stack & Build Profile | Release Binary Size | Exact Bytes | Idle RSS (RAM) | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5), `lto = true`, `strip = true` | **`3.3 MB`** | `3,476,096` | **`8.4 MB`** (`8,576 KB`) | Terminal session (80×24 PTY, 1 note vault) |
-| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-core`, `lto = "thin"`, `strip = true` | **`9.3 MB`** | `9,786,640` | **`67.4 MB`** (`69,008 KB`) | Zero WebView; native async `prompt_for_paths`, Metal runtime shaders, CoreText shaping, split preview, autocomplete, quick switcher, themes. |
-| **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/autocomplete`) + `notify` + `gph-core` | **`13.3 MB`** *(includes `820 KB` `dist/`)* | `13,910,784` | **`101.1 MB`** (`103,568 KB`) | Main process RSS (note: macOS `WKWebView` also runs a separate helper process). JS bundle `825.24 kB` (`274.22 kB` gzip), CSS `6.80 kB`. |
+| **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0`), `lto = true`, `strip = true` | **`5.1 MB`** | `5,328,496` | **`8.4 MB`** *(pre-syntect)* | Terminal viewer now highlights 50+ languages via `syntect` and frames `mermaid` blocks. |
+| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-core` (`syntect`), `lto = "thin"`, `strip = true` | **`10.1 MB`** | `10,604,752` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; adds `Cmd+Left/Right/Up/Down/Backspace`, exact char-level selection, click-to-column, `syntect` code blocks, and pure-Rust Mermaid flowchart renderer. |
+| **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/language-data`) + `highlight.js` + `mermaid` + `notify` + `gph-core` | **`6.4 MB` `dist/`** *(native binary pending rebuild)* | — | **`101.1 MB`** *(prev. main process)* | Full `mermaid.js` SVG rendering + `highlight.js` preview + CodeMirror 6 editor code highlighting. |
 
 ## Takeaways
 

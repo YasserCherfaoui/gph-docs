@@ -70,6 +70,7 @@ npm run tauri build
 - **Theme & Font Zoom:** Toggle **Dark / Light** theme in the sidebar header; zoom editor text with `Cmd/Ctrl+=`, `Cmd/Ctrl+-`, and `Cmd/Ctrl+0`.
 - **Frontmatter Bar:** Compact read-only bar above the editor showing YAML `title` and `tags` when present.
 - **Formatting Shortcuts & Autocomplete:** `[[` triggers live wiki-link autocomplete; `Cmd/Ctrl+B` (**bold**), `Cmd/Ctrl+I` (*italic*), `Cmd/Ctrl+E` (`` `code` ``).
+- **Syntax Highlighting & Mermaid Diagrams:** Fenced code blocks are highlighted in both Editor (`@codemirror/language-data`) and Preview (`highlight.js`). `mermaid` fenced blocks render as live theme-aware SVGs in Preview.
 - **Backlink Context Snippets:** Displays the exact line containing each backlink beneath the source filename.
 
 ## 5. Compatibility Notes
