@@ -65,6 +65,7 @@ If no path is passed and no enclosing `.gph/` directory is found, `gph-gpui` ini
 | Shortcut | Action |
 | --- | --- |
 | `Cmd/Ctrl+S` | Save active note to `.md` and re-index `.gph/index.db` |
+| `Cmd/Ctrl+F` | Open in-note Find & Replace bar (`Enter` / `Shift+Enter` to jump matches) |
 | `Cmd/Ctrl+K` | Focus instant search bar (`↑`/`↓` + `Enter` to open) |
 | `Cmd/Ctrl+D` | Open or create today's daily note |
 | `Cmd/Ctrl+N` | Open new-note title prompt |
@@ -84,8 +85,18 @@ If no path is passed and no enclosing `.gph/` directory is found, `gph-gpui` ini
 | `↑` / `↓` / `←` / `→` | Move cursor |
 | `Home` / `End` | Jump to start/end of line |
 | `Enter` / `Backspace` / `Delete` | Insert newline or delete characters/merge lines |
-| `Tab` | Insert 2 spaces |
-| `Esc` | Cancel Search / New Note input or clear selection |
+| `Tab` / `Shift+Tab` | Indent / outdent active line or selected lines |
+| `Esc` | Dismiss context menu / modal / Find bar, or clear selection |
+
+## 5.1 Desktop Integration (Overhaul Phases 1–4)
+
+- **Native OS Menu Bar:** `Graphene`, `File`, `Edit`, and `View` menus wired to actions including **Export Note as HTML…** (`exports/<note>.html`).
+- **Resizable Split Panes:** Drag the `4px` handles beside the left sidebar and right panel; widths persist in `.gph/workspace.json`.
+- **Visible Scrollbars:** Thin right-edge scrollbar indicator on the editor pane.
+- **Right-Click Context Menus:** Notes (`Open`, `Pin in Split`, `Rename…`, `Duplicate`, `Reveal in Finder`, `Delete Note`) and editor (`Cut`, `Copy`, `Paste`, `Select All`, `Find in Note…`).
+- **Drag-and-Drop Images:** Drop `.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.svg`, or `.bmp` files onto the editor to copy into `attachments/` and insert `![[attachments/...]]`.
+- **Multi-run Syntax Highlighting:** Inline Markdown highlighting + `syntect` fenced code block highlighting directly inside the editor, plus blinking cursor, auto-scroll-to-cursor, auto-pairing, and visual-row `Up`/`Down` on wrapped lines.
+- **Richer `LivePreview`:** Non-active lines render styled headings, quotes, tasks, syntax-colored Markdown/code, and compact inline image embeds with exact aspect ratio.
 
 ## 6. Troubleshooting
 

@@ -7,7 +7,7 @@ Measured on **macOS (Apple Silicon / arm64)**. Update this file after each relea
 | Edition | Stack & Build Profile | Release Binary Size | Exact Bytes | Idle RSS (RAM) | Notes |
 | --- | --- | --- | --- | --- | --- |
 | **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0` + `ThemeConfig`), `lto = true`, `strip = true` | **`5.4 MB`** | `5,675,872` | **`8.4 MB`** *(pre-syntect)* | Adds `mv --dry-run`, `mentions`, `tag rename`, `new --template`, `export --graph/--html`, `query`. |
-| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-mermaid` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`13.7 MB`** | `14,415,872` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; `EditorLineElement`, `LivePreview` mode, pinned split note, Mermaid/Graph/Canvas SVG viewers, `Cmd+P`, session restore (0 warnings). |
+| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-mermaid` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`13.9 MB`** | `14,598,800` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; modular arch, multi-run syntax highlighting, blinking cursor, `Cmd+F` find/replace, OS menus, resizable panes, scrollbars, context menus, drag-and-drop images, HTML export (0 warnings). |
 | **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/language-data`) + `highlight.js` + `mermaid` + `notify` + `gph-core` | **`6.4 MB` `dist/`** *(native binary pending rebuild)* | — | **`101.1 MB`** *(prev. main process)* | Full `mermaid.js` SVG rendering + `highlight.js` preview + CodeMirror 6 editor code highlighting. |
 
 ## Comparison vs. Obsidian (1.6.7, Electron)
@@ -65,6 +65,11 @@ Measured on the same **macOS (Apple Silicon / arm64)** machine (`/Applications/O
 | 2026-12-22 | Feature 16 (tabs, history, `Cmd+P` Command Palette, workspace restore) | `13.6 MB` (`14,298,912` B) | `+33.2 KB` |
 | 2026-12-22 | Feature 18 (JSON Canvas v1.0 `.canvas` sidebar & SVG viewer) | `13.7 MB` (`14,382,800` B) | `+83.9 KB` |
 | 2026-12-23 | Polish (`LivePreview` mode & pinned secondary split note) | `13.7 MB` (`14,415,872` B) | `+33.1 KB` |
+| 2026-12-23 | `653a687` (preview image & SVG aspect-ratio sizing fix) | `13.7 MB` (`14,415,936` B) | `+64 B` |
+| 2026-12-23 | `f5d5ecc` (Phase 1 overhaul: modular split + widget kit) | `13.7 MB` (`14,415,936` B) | `0 B` |
+| 2026-12-23 | `2c4d6cd` (Phase 2 overhaul: syntax highlight, blink, auto-scroll, `Cmd+F`, indent, auto-pair) | `13.8 MB` (`14,482,176` B) | `+64.7 KB` |
+| 2026-12-23 | `6151fdb` (Phase 3 overhaul: OS menus, pane resize, scrollbars, context menus, drag-drop) | `13.9 MB` (`14,565,200` B) | `+81.1 KB` |
+| 2026-12-23 | Phase 4 overhaul (richer `LivePreview`, HTML export, Escape stack polish) | `13.9 MB` (`14,598,800` B) | `+32.8 KB` |
 
 ## Build Size History (`gph`)
 
