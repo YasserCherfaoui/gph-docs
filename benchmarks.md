@@ -6,7 +6,7 @@ Measured on **macOS (Apple Silicon / arm64)**. Update this file after each relea
 
 | Edition | Stack & Build Profile | Release Binary Size | Exact Bytes | Idle RSS (RAM) | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0` + `ThemeConfig`), `lto = true`, `strip = true` | **`5.3 MB`** | `5,609,728` | **`8.4 MB`** *(pre-syntect)* | Adds `mv --dry-run`, `mentions`, `tag rename`, `new --template`, `export --graph`. |
+| **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0` + `ThemeConfig`), `lto = true`, `strip = true` | **`5.4 MB`** | `5,675,872` | **`8.4 MB`** *(pre-syntect)* | Adds `mv --dry-run`, `mentions`, `tag rename`, `new --template`, `export --graph/--html`, `query`. |
 | **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-mermaid` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`13.7 MB`** | `14,382,800` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; `EditorLineElement`, Mermaid SVG viewer, Graph View, Canvas (`.canvas`) viewer, tabs/history/`Cmd+P`, session restore (0 warnings). |
 | **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/language-data`) + `highlight.js` + `mermaid` + `notify` + `gph-core` | **`6.4 MB` `dist/`** *(native binary pending rebuild)* | — | **`101.1 MB`** *(prev. main process)* | Full `mermaid.js` SVG rendering + `highlight.js` preview + CodeMirror 6 editor code highlighting. |
 
@@ -76,6 +76,7 @@ Measured on the same **macOS (Apple Silicon / arm64)** machine (`/Applications/O
 | 2026-12-22 | Feature 12 (outline, bookmarks, nested tags, `gph tag rename`) | `5.3 MB` (`5,560,064` B) | `+16.5 KB` |
 | 2026-12-22 | Feature 13 (`new --template`, `daily_template`, frontmatter props) | `5.3 MB` (`5,560,080` B) | `+16 B` |
 | 2026-12-22 | Feature 15 (`gph export --graph` force-directed layout) | `5.3 MB` (`5,609,728` B) | `+49.6 KB` |
+| 2026-12-23 | Feature 19 (`gph export --html` & `gph query` DSL) | `5.4 MB` (`5,675,872` B) | `+66.1 KB` |
 
 ## How to Reproduce
 

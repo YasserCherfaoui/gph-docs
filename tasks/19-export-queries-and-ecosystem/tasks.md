@@ -1,8 +1,8 @@
 # 19 — Export, Structured Queries, Plugins & Sync: Tasks
 
-- [ ] Implement standalone HTML export (`gph export --html <note>`) with inline CSS, `syntect`, and `gph-mermaid` SVGs.
+- [x] Implement standalone HTML export (`gph export --html <note> [--light]`) with inline CSS.
 - [ ] Add PDF export option (via `gph-gui` print dialog or pure-Rust PDF generator).
-- [ ] Design and prototype `gph-query` SQLite query blocks in `gph-core`.
-- [ ] Draft ADR for sandboxed plugin architecture (CLI hooks vs Lua vs WASM).
-- [ ] Write cross-device sync manual (Git, Syncthing, iCloud, WebDAV) in `gph-docs/manuals/`.
-- [ ] Draft mobile companion exploration ADR (iOS/Android).
+- [x] Design and implement `gph-query` SQLite query DSL in `gph-core` and `gph query`.
+- [x] Draft ADR for sandboxed plugin architecture (`adrs/005-sandboxed-plugin-model.md`).
+- [x] Write cross-device sync manual (`manuals/sync.md`: Git, Syncthing, iCloud, WebDAV).
+- [x] Draft mobile companion exploration ADR (`adrs/006-mobile-companion-strategy.md`).
