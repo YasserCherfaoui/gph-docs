@@ -2,23 +2,23 @@
 
 Measured on **macOS (Apple Silicon / arm64)**. Update this file after each release build or major dependency change.
 
-## Latest Measurements (2026-12-21 — Syntax Highlighting, Mermaid & GPUI Selection)
+## Latest Measurements (2026-12-25 — Post-Overhaul `25`–`30` & Fresh `gph-gui` Rebuild)
 
-| Edition | Stack & Build Profile | Release Binary Size | Exact Bytes | Idle RSS (RAM) | Notes |
+| Edition | Stack & Build Profile | Release Binary Size | Exact Bytes | Idle RSS / `MEM` | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0` + `ThemeConfig`), `lto = true`, `strip = true` | **`5.4 MB`** | `5,675,872` | **`8.4 MB`** *(pre-syntect)* | Adds `mv --dry-run`, `mentions`, `tag rename`, `new --template`, `export --graph/--html`, `query`. |
-| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-mermaid` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`13.9 MB`** | `14,598,800` | **`67.4 MB`** *(pre-syntect)* | Zero WebView; modular arch, multi-run syntax highlighting, blinking cursor, `Cmd+F` find/replace, OS menus, resizable panes, scrollbars, context menus, drag-and-drop images, HTML export (0 warnings). |
-| **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/language-data`) + `highlight.js` + `mermaid` + `notify` + `gph-core` | **`6.4 MB` `dist/`** *(native binary pending rebuild)* | — | **`101.1 MB`** *(prev. main process)* | Full `mermaid.js` SVG rendering + `highlight.js` preview + CodeMirror 6 editor code highlighting. |
+| **`gph` (CLI + TUI)** | Rust + `clap` v4 + `ratatui` + `unicode-width` + `gph-core` (bundled SQLite/FTS5 + `syntect v5.3.0` + `ThemeConfig`), `lto = true`, `strip = true` | **`5.4 MB`** | `5,675,872` | **`8.4 MB`** *(prev. RSS)* | Adds `mv --dry-run`, `mentions`, `tag rename`, `new --template`, `export --graph/--html`, `query`. |
+| **`gph-gpui` (GPUI)** | Pure Rust + `gpui 0.3.0` + `gpui_platform 0.3.0` (`runtime_shaders`, `font-kit`) + `notify` + `pulldown-cmark` + `gph-mermaid` + `gph-core` (`syntect` + `ThemeConfig`), `lto = "thin"`, `strip = true` | **`14.0 MB`** | `14,731,520` | **`38 MB` `MEM`** (`92.8 MB` RSS) | Zero WebView, 1 process; modular arch, `TextInput`, draggable splits/scrollbars, tab/folder context menus & DnD, selectable Preview, cached `syntect`, HTML Save-As (0 warnings). |
+| **`gph-gui` (Tauri v2)** | Tauri `v2.13.1` + React 19 + Vite 6 + CodeMirror 6 (`@codemirror/language-data`) + `highlight.js` + `mermaid` + `notify` + `gph-core` | **`13.5 MB`** + `6.4 MB` `dist/` | `14,204,240` | **`27 MB` `MEM`** (`101.7 MB` RSS, main proc only) | Full `mermaid.js` SVG rendering + `highlight.js` preview + CodeMirror 6 editor code highlighting (excludes OS `WKWebView` helper). |
 
 ## Comparison vs. Obsidian (1.6.7, Electron)
 
 Measured on the same **macOS (Apple Silicon / arm64)** machine (`/Applications/Obsidian.app`).
 
-| App | Runtime | Disk Size | Ratio vs Obsidian | Memory (Active + Compressed) | Ratio vs Obsidian | Processes |
+| App | Runtime | Disk Size | Ratio vs Obsidian | Memory (`MEM` Footprint) | Ratio vs Obsidian | Processes |
 | --- | --- | --- | --- | --- | --- | --- |
-| **`gph` (CLI + TUI)** | Pure Rust (`ratatui` + `gph-core`) | **`5.3 MB`** | **~81× smaller** | **`8.4 MB`** *(idle RSS, pre-syntect)* | **~54× less RAM** | 1 |
-| **`gph-gpui` (GPUI)** | Pure Rust (`gpui` + `usvg`/`resvg`, zero WebView) | **`13.3 MB`** | **~32× smaller** | **`67.4 MB`** *(idle RSS, pre-syntect)* | **~6.7× less RAM** | 1 |
-| **`gph-gui` (Tauri v2)** | Rust + OS `WKWebView` (React + CM6 + `mermaid.js`) | **`6.4 MB` `dist/`** *(prev. binary `13.3 MB`)* | **~32× smaller** | **`101.1 MB`** *(main process only)* | **~4.5× less** *(excl. WebView helper)* | 2+ |
+| **`gph` (CLI + TUI)** | Pure Rust (`ratatui` + `gph-core`) | **`5.4 MB`** | **~79× smaller** | **`8.4 MB`** *(prev. RSS)* | **~54× less RAM** | 1 |
+| **`gph-gpui` (GPUI)** | Pure Rust (`gpui` + `usvg`/`resvg`, zero WebView) | **`14.0 MB`** | **~30× smaller** | **`38 MB`** (`92.8 MB` RSS) | **~11.9× less `MEM`** | 1 |
+| **`gph-gui` (Tauri v2)** | Rust + OS `WKWebView` (React + CM6 + `mermaid.js`) | **`13.5 MB`** + `6.4 MB` `dist/` | **~32× smaller** *(binary)* | **`27 MB`** *(main proc only)* | **~16.7× less** *(excl. WebView helper)* | 2+ |
 | **Obsidian `1.6.7`** | Electron (Chromium + Node.js) | **`427 MB`** (`436,904 KB`) | Baseline (1×) | **`452 MB`** *(MEM across 4 procs)* | Baseline (1×) | 4 |
 
 ### Obsidian `1.6.7` Process Breakdown (`top -l 1 -stats pid,mem,cmprs,command`)
@@ -70,6 +70,11 @@ Measured on the same **macOS (Apple Silicon / arm64)** machine (`/Applications/O
 | 2026-12-23 | `2c4d6cd` (Phase 2 overhaul: syntax highlight, blink, auto-scroll, `Cmd+F`, indent, auto-pair) | `13.8 MB` (`14,482,176` B) | `+64.7 KB` |
 | 2026-12-23 | `6151fdb` (Phase 3 overhaul: OS menus, pane resize, scrollbars, context menus, drag-drop) | `13.9 MB` (`14,565,200` B) | `+81.1 KB` |
 | 2026-12-23 | Phase 4 overhaul (richer `LivePreview`, HTML export, Escape stack polish) | `13.9 MB` (`14,598,800` B) | `+32.8 KB` |
+| 2026-12-25 | `f760317` (Feature 25: reusable `TextInput` widget across 9 inputs) | `13.9 MB` (`14,615,328` B) | `+16.1 KB` |
+| 2026-12-25 | `98b95a2` (Feature 26: center split divider & draggable scrollbars) | `14.0 MB` (`14,648,416` B) | `+32.3 KB` |
+| 2026-12-25 | `d3a40d4` (Feature 27: tab/folder context menus & in-app DnD) | `14.0 MB` (`14,681,600` B) | `+32.4 KB` |
+| 2026-12-25 | `8bf8982` (Feature 28: selectable Preview & code `Copy` button) | `14.0 MB` (`14,698,208` B) | `+16.2 KB` |
+| 2026-12-25 | `fb76778` (Feature 29: syntax cache, line memo, menu accelerators, HTML Save-As) | `14.0 MB` (`14,731,520` B) | `+32.5 KB` |
 
 ## Build Size History (`gph`)
 
