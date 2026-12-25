@@ -98,6 +98,14 @@ If no path is passed and no enclosing `.gph/` directory is found, `gph-gpui` ini
 - **Multi-run Syntax Highlighting:** Inline Markdown highlighting + `syntect` fenced code block highlighting directly inside the editor, plus blinking cursor, auto-scroll-to-cursor, auto-pairing, and visual-row `Up`/`Down` on wrapped lines.
 - **Richer `LivePreview`:** Non-active lines render styled headings, quotes, tasks, syntax-colored Markdown/code, and compact inline image embeds with exact aspect ratio.
 
+## 5.2 Additional Desktop Polish (`25`–`30`)
+
+- **Reusable `TextInput` Widget (`25`):** All 9 single-line inputs (`Search`, `Find`, `Replace`, `New Note`, `Rename`, `Quick Switcher`, `Command Palette`, `Settings Color`, `Preset Name`) support caret movement, word jumps, `Shift+Arrow` selection, and `Cmd/Ctrl+A/C/X/V` with Unicode/Arabic/emoji safety.
+- **Center Split Divider & Draggable Scrollbars (`26`):** Drag the `4px` divider between Editor and Preview (`split_ratio` persisted in `.gph/workspace.json`). All 4 panes (`Editor`, `Preview`, `Left Sidebar`, `Right Panel`) have click-and-drag right-edge scrollbars.
+- **Tab/Folder Context Menus & In-App Drag-and-Drop (`27`):** Right-click tabs (`Close Tab`, `Close Other Tabs`, `Pin in Split`, `Reveal in Finder`) or folders (`New Note in Folder`, `Expand / Collapse`). Drag sidebar notes onto folders to move with automatic `[[wiki-link]]` refactoring, and drag tabs to reorder.
+- **Selectable Preview & Code Copy (`28`):** Click-and-drag select + `Cmd/Ctrl+C` copy inside Preview headings and paragraphs, plus a one-click **Copy** button on fenced code blocks.
+- **Performance & Native Save-As (`29`):** Cached `syntect` fenced-code highlighting, `WrappedLine` reuse between layout & prepaint, OS menu accelerators (`⌘N`, `⌘D`, `⌘S`, `⌘F`, `⌘P`, `⌘Q`), and native Save-As prompt for HTML export.
+
 ## 6. Troubleshooting
 
 - **Blank window / boxes with no text (macOS):** Ensure `gph-gpui` was built with `font-kit` enabled on `gpui_platform` (already configured in `Cargo.toml`). Rebuild with `cargo build --release --locked`.
